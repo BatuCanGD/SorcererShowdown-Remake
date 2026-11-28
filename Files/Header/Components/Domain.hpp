@@ -6,28 +6,11 @@
 struct Character;
 struct CurseUser;
 
-enum class DomainType : std::uint8_t {
-    Incomplete,
-    Closed,
-    Open
-};
-
-enum class SurehitType : std::uint8_t {
-    Basic,
-    Normal,
-    Paralyzing
-};
-
-enum class Refinement : std::uint8_t {
-    Brittle,
-    Weak,
-    Standard,
-    Adept,
-    Overwhelming,
-    Absolue
-};
-
 struct Domain {
+    enum class Type : std::uint8_t { Incomplete, Closed, Open };
+    enum class SurehitType : std::uint8_t { Basic, Normal, Stunning };
+    enum class Refinement : std::uint8_t { Brittle, Weak, Standard, Adept, Overwhelming, Peak };
+public:
     Identity identity;
     Base::Health health{};
     Base::Stat durability{};
@@ -35,10 +18,10 @@ struct Domain {
     double cost{1.0};
     short range{10};
     bool is_active{false};
-    DomainType type{DomainType::Closed};
+    Type type{Type::Closed};
     Refinement refinement{Refinement::Standard};
     SurehitType surehit_type{SurehitType::Normal};
-
+public:
     inline virtual bool SpecialSurehit(Character& tr) {
         return false;
     }

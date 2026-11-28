@@ -9,7 +9,7 @@ struct Shikigami;
 namespace Sorcery {
     struct Jujutsu final {
         std::vector<Shikigami> shikigami;
-        std::optional<Technique> technique;
+        std::optional<Innate::Technique> technique;
     };
     struct Output final {
         enum class Status : std::uint8_t { BurntOut, Stable, Boosted, Peak };

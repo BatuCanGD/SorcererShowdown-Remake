@@ -7,47 +7,34 @@
 #include <cstdint>
 #include <optional>
 
-enum class AttackType : std::uint8_t {
-    Singular,
-    AreaOfEffect
-};
-enum class RequiredStat : std::uint8_t {
-    None,
-    HealthLow,
-    HealthMid,
-    HealthHigh
-};
-enum class ChantTier : std::uint8_t {
-    None,
-    First, // placeholders
-    Second,
-    Third,
-    Fourth,
-    Max
-};
-
-struct TechRequirement final {
-    RequiredStat stat_req{RequiredStat::None};
-    std::uint8_t chant_req{0};
-};
-
-struct TechAbility final {
-    Identity id{};
-    std::optional<StatusEffect> given_effect;
-    std::optional<TechRequirement> requirement;
-    Damage damage{};
-    double cost{1.0};
-    double output_cost{1.0};
-    ChantTier chant_tier{};
-    AttackType attack_type{AttackType::Singular};
-};
-struct TechBarrier final {
-    enum class Status : std::uint8_t { Unusable, Inactive, Active};
-    Status status{Status::Unusable};
-};
-
-struct Technique final {
-    std::vector<TechAbility> abilities;
-    TechBarrier barrier;
-    Identity identity;
-};
+namespace Innate {
+    namespace Enums {
+        enum class RequiredThreshold : std::uint8_t { None, HighHealth, MidHealth, LowHealth };
+        enum class ChantTier : std::uint8_t { None, First, Second, Third, Fourth, Max };
+        enum class AttackType : std::uint8_t { Singular, AreaOfEffect };
+        enum class BarrierStatus : std::uint8_t { Disallowed, Inactive, Active};
+    }        
+    struct Requirements final {
+        Enums::RequiredThreshold stat_req{Enums::RequiredThreshold::None};
+        Enums::ChantTier chant_req{};
+    }; 
+    struct Ability final {
+        Identity id{};
+        std::optional<StatusEffect> given_effect;
+        std::optional<Requirements> requirements;
+        Damage damage{};
+        double cost{1.0};
+        double output_cost{1.0};
+        Enums::ChantTier chant_tier{};
+        Enums::AttackType attack_type{Enums::AttackType::Singular};
+    };
+    struct Barrier final {
+        std::optional<double> barrier_strength{}; // how much reinforcement is needed to bypass ones barrier 
+        Enums::BarrierStatus status{Enums::BarrierStatus::Disallowed};
+    };
+    struct Technique final {
+        Identity identity;
+        std::vector<Innate::Ability> abilities;
+        Innate::Barrier barrier;
+    };
+}
