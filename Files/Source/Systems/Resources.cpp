@@ -2,7 +2,7 @@
 #include "../../Header/Components/Characters.hpp"
 
 
-void ApplyMods(Base::Stat& stat) {
+void ApplyMods(Base::Stat& stat, bool apply_to_max) {
     double additive = 0.0;
     double multiplicative = 1.0;
 
@@ -10,15 +10,19 @@ void ApplyMods(Base::Stat& stat) {
         additive += modifier.additive;
         multiplicative *= modifier.multiplicative;
     }
-    stat.current = (stat.origin + additive) * multiplicative;
+    if (apply_to_max){
+        stat.maximum = (stat.origin + additive) * multiplicative;
+    }else{
+        stat.current = (stat.origin + additive) * multiplicative; 
+    }
 }
 
 void Resources::ApplyModifiers(Character &c) {
     auto& v = c.stats;
 
-    ApplyMods(v.health);
-    ApplyMods(v.durability);
-    ApplyMods(v.strength);
+    ApplyMods(v.health, true);
+    ApplyMods(v.durability, false);
+    ApplyMods(v.strength, false);
 }
 
 void Resources::Tick(CharacterContainer &cc) {
