@@ -1,0 +1,31 @@
+#include "../../Header/Systems/Resources.hpp"
+#include "../../Header/Components/Characters.hpp"
+
+
+void ApplyMods(Base::Stat& stat) {
+    double additive = 0.0;
+    double multiplicative = 1.0;
+
+    for (const auto& modifier : stat.modifiers) {
+        additive += modifier.additive;
+        multiplicative *= modifier.multiplicative;
+    }
+    stat.current = (stat.origin + additive) * multiplicative;
+}
+
+void Resources::ApplyModifiers(Character &c) {
+    auto& v = c.stats;
+
+    ApplyMods(v.health);
+    ApplyMods(v.durability);
+    ApplyMods(v.strength);
+}
+
+void Resources::Tick(CharacterContainer &cc) {
+    for (auto& c : cc){
+        ApplyModifiers(*c);
+        if (auto* cr = c->CanUseSorcery()) {
+
+        }
+    }
+}

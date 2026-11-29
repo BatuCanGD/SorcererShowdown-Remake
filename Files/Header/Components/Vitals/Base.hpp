@@ -24,19 +24,14 @@ namespace Base {
         double additive{};
         double multiplicative{1.0};
     };
-    struct Health final {
-        const double origin{1.0};
-        double current{1.0};
-        double max{1.0};
-        std::vector<Modifier> modifiers;
-    };
     struct Stat final {
         const double origin{1.0};
+        double maximum{1.0};
         double current{1.0};
         std::vector<Modifier> modifiers;
     };
     struct Stats final {
-        Health health{};
+        Stat health{};
         Stat strength{};
         Stat durability{};
     };

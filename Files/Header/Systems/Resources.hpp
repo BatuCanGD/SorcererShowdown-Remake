@@ -5,6 +5,7 @@
 
 using CharacterContainer = std::vector<std::unique_ptr<Character>>;
 
-namespace ResourceSystem {
+namespace Resources {
     void Tick(CharacterContainer& cc);
+    void ApplyModifiers(Character& c);
 }
