@@ -14,11 +14,16 @@ public:
     virtual ~Dummy() = default;
 };
 
+struct CurseUser;
+
 struct Character : Dummy {
     Base::Equipment equipment;
     Base::Brain brain;
 public:
     TurnResult DoTurn() override;
+    inline virtual CurseUser* CanUseSorcery() {
+        return nullptr;
+    }
 };
 
 struct CurseUser : Character {
@@ -30,6 +35,9 @@ public:
     Sorcery::ReverseCursedTechnique rct;
 public:
     TurnResult DoTurn() override;
+    inline CurseUser* CanUseSorcery() override {
+        return this;
+    }
 };
 struct Shikigami final : Character {
     std::optional<Sorcery::Shikigami::Adaptation> adaptation;

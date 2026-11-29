@@ -2,8 +2,11 @@
 #include <cstdint>
 #include <cmath>
 
-namespace SrSystem {
-    enum class Stat : std::uint8_t { Reinforcement, RCT };
+namespace SorSys {
+    namespace Enum {
+        enum class Stat : std::uint8_t { Reinforcement, RCT };  
+        enum class Conversion : std::uint8_t { Cost, Value };
+    }
 
     namespace Internal {
         inline constexpr double six_eyes_mult = 0.05;
@@ -17,11 +20,11 @@ namespace SrSystem {
             double mult;
         };
 
-        [[nodiscard]] inline constexpr Params GetParams(Stat stat) noexcept {
+        [[nodiscard]] inline constexpr Params GetParams(Enum::Stat stat) noexcept {
             switch (stat){
-                case Stat::RCT:             return {rct_exp, rct_mult};
-                case Stat::Reinforcement:   return {rein_exp, rein_mult};
-                default:                    return {};
+                case Enum::Stat::RCT:             return {rct_exp, rct_mult};
+                case Enum::Stat::Reinforcement:   return {rein_exp, rein_mult};
+                default:                          return {};
             }
         }
 
@@ -44,8 +47,8 @@ namespace SrSystem {
         }
     }
 
-    enum class Conversion : std::uint8_t { Cost, Value };
-    [[nodiscard]] inline double Get(Stat s, Conversion cnv, double cost) {
+    
+    [[nodiscard]] inline double Get(Enum::Stat s, Enum::Conversion cnv, double cost) {
         if (cost <= 0.0) {
             return 0.0;
         }
@@ -54,8 +57,8 @@ namespace SrSystem {
             return 0.0;
         }
         switch(cnv){
-            case Conversion::Cost:      return Internal::GetCost(cost, params.exp, params.mult);
-            case Conversion::Value:     return Internal::InverseCost(cost, params.exp, params.mult);
+            case Enum::Conversion::Cost:      return Internal::GetCost(cost, params.exp, params.mult);
+            case Enum::Conversion::Value:     return Internal::InverseCost(cost, params.exp, params.mult);
             default:                    return 0.0;
         }
     }

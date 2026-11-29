@@ -7,6 +7,6 @@ struct Results final {
 };
 
 namespace Combat {
-    Results Damage(Character& c1);
+    Results Damage(double d, const Character& c1);
     Results Attack(const Character& c1, const Character& c2);
 }
