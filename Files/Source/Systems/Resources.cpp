@@ -3,6 +3,7 @@
 
 
 void ApplyMods(Base::Stat& stat, bool apply_to_max) {
+    double& applied_stat = apply_to_max ? stat.maximum : stat.current;
     double additive = 0.0;
     double multiplicative = 1.0;
 
@@ -10,11 +11,7 @@ void ApplyMods(Base::Stat& stat, bool apply_to_max) {
         additive += modifier.additive;
         multiplicative *= modifier.multiplicative;
     }
-    if (apply_to_max){
-        stat.maximum = (stat.origin + additive) * multiplicative;
-    }else{
-        stat.current = (stat.origin + additive) * multiplicative; 
-    }
+    applied_stat = (stat.origin + additive) * multiplicative;
 }
 
 void Resources::ApplyModifiers(Character &c) {
