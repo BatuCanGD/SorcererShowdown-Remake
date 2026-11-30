@@ -1,4 +1,6 @@
 #pragma once
+#include "Systems/Resources.hpp"
+#include "Systems/Battlefield.hpp"
 #include <cstdint>
 class Character;
 
@@ -13,7 +15,31 @@ struct UserChoice {
 };
 
 namespace Game {
-    inline bool run() {
+    inline bool end() {
+
         return false;
+    }
+    inline bool turn(CharacterContainer& cc, const UserChoice& p) {
+        for (auto& c : cc) {
+            if (p.character == &*c) {
+
+            }else{
+
+            }
+        }
+
+        Battlefield::HandleDomainExpansions(cc);
+        Battlefield::HandleTheDead(cc);
+        if (cc.size() <= 1){
+            return false;
+        }
+        Resources::Tick(cc);
+
+        return true;
+    }
+    inline bool run() {
+        CharacterContainer cc;
+        while(turn(cc, {}));
+        return end();
     }
 }
