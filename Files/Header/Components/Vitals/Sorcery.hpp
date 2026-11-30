@@ -1,5 +1,6 @@
 #pragma once
 #include "../Technique.hpp"
+#include "Base.hpp"
 #include <cstdint>
 #include <vector>
 #include <optional>
@@ -29,11 +30,9 @@ namespace Sorcery {
         enum class Status : std::uint8_t { Disabled, Inactive, Active };
         Status status{Status::Disabled};
     };
-    struct CursedEnergy final {
+    struct CursedEnergy final : Base::Stat {
         enum class Efficiency : std::uint8_t { Wasteful, Inefficient, Stable, Efficient, Peak };
         Output output;
-        double current{1.0};
-        double max{1.0};
         Efficiency efficiency{Efficiency::Stable};
     };
     namespace Shikigami {

@@ -24,7 +24,7 @@ namespace Base {
         double additive{};
         double multiplicative{1.0};
     };
-    struct Stat final {
+    struct Stat {
         const double origin{1.0};
         double maximum{1.0};
         double current{1.0};

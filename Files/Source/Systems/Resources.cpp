@@ -19,6 +19,9 @@ void Resources::ApplyModifiers(Character &c) {
     ApplyStat(v.health, v.health.maximum);
     ApplyStat(v.durability, v.durability.current);
     ApplyStat(v.strength, v.strength.current);
+    if (auto* cr = c.CanUseSorcery()){
+        ApplyStat(cr->cursed_energy, cr->cursed_energy.maximum);
+    }
 }
 
 void Resources::Tick(CharacterContainer &cc) {
