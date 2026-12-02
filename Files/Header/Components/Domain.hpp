@@ -12,7 +12,7 @@ struct Domain {
     enum class Refinement : std::uint8_t { Brittle, Weak, Standard, Adept, Overwhelming, Peak };
 public:
     Identity identity;
-    Base::Health health{};
+    Base::Stat health{};
     Base::Stat durability{};
     Damage damage{ .type = Damage::Type::Surehit };
     double cost{1.0};
