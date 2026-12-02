@@ -15,7 +15,6 @@ void Resources::ApplyStat(Base::Stat& stat, double& modified_stat) {
 
 void Resources::ApplyModifiers(Character &c) {
     auto& v = c.stats;
-
     ApplyStat(v.health, v.health.maximum);
     ApplyStat(v.durability, v.durability.current);
     ApplyStat(v.strength, v.strength.current);

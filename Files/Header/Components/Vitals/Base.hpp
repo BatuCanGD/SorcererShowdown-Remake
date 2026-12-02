@@ -8,8 +8,10 @@ namespace Base {
     enum class Trait : std::uint8_t { PhysicallyGifted };
 
     struct Brain final {
+        enum class Damage : std::uint8_t { None, Light, Medium, Heavy, Extreme, Lobotomite };
         AI::Settings settings;
         AI::Memory memory;
+        Damage damage{Damage::None};
     };
     struct Stun final {
         std::uint8_t timer{3};

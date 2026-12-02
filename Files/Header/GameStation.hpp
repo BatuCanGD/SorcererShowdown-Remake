@@ -20,7 +20,7 @@ namespace Game {
         return false;
     }
     inline bool turn(CharacterContainer& cc, const UserChoice& p) {
-        for (auto& c : cc) {
+        for (const auto& c : cc) {
             if (p.character == &*c) {
 
             }else{
