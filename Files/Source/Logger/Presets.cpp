@@ -5,11 +5,11 @@
 #include <vector>
 #include <string>
 
-void Preset::Intro::Char(const Character &c) {
+void Presets::present::character(const Character &c) {
     Log::Line("HP:[{}/{}]", c.stats.health.current, c.stats.health.maximum);
     Log::Line("DR:[{}] | ST:[{}]", c.stats.durability.current, c.stats.strength.current);
 }
-void Preset::LogDeath(const CharacterContainer cc){
+void Presets::log::death(const CharacterContainer cc){
     std::vector<std::string> death_messages;
     for (const auto& c : cc){
         const double hp = c->stats.health.current;

@@ -2,7 +2,7 @@
 #include "../../Header/Components/Characters.hpp"
 
 
-void Resources::ApplyStat(Base::Stat& stat, double& modified_stat) {
+void Resources::applyStat(Base::Stat& stat, double& modified_stat) {
     double additive = 0.0;
     double multiplicative = 1.0;
 
@@ -13,19 +13,19 @@ void Resources::ApplyStat(Base::Stat& stat, double& modified_stat) {
     modified_stat = (stat.origin + additive) * multiplicative;
 }
 
-void Resources::ApplyModifiers(Character &c) {
+void Resources::applyModifiers(Character &c) {
     auto& v = c.stats;
-    ApplyStat(v.health, v.health.maximum);
-    ApplyStat(v.durability, v.durability.current);
-    ApplyStat(v.strength, v.strength.current);
+    applyStat(v.health, v.health.maximum);
+    applyStat(v.durability, v.durability.current);
+    applyStat(v.strength, v.strength.current);
     if (auto* cr = c.CanUseSorcery()){
-        ApplyStat(cr->cursed_energy, cr->cursed_energy.maximum);
+        applyStat(cr->cursed_energy, cr->cursed_energy.maximum);
     }
 }
 
-void Resources::Tick(CharacterContainer &cc) {
+void Resources::tick(CharacterContainer &cc) {
     for (auto& c : cc){
-        ApplyModifiers(*c);
+        applyModifiers(*c);
         if (auto* cr = c->CanUseSorcery()) {
 
         }

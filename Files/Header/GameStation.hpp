@@ -1,4 +1,5 @@
 #pragma once
+#include "Components/Characters.hpp"
 #include "Systems/Resources.hpp"
 #include "Systems/Battlefield.hpp"
 #include <cstdint>
@@ -28,12 +29,12 @@ namespace Game {
             }
         }
 
-        Battlefield::HandleDomainExpansions(cc);
-        Battlefield::HandleTheDead(cc);
+        Battlefield::handleDomainExpansions(cc);
+        Battlefield::handleTheDead(cc);
         if (cc.size() <= 1){
             return false;
         }
-        Resources::Tick(cc);
+        Resources::tick(cc);
 
         return true;
     }

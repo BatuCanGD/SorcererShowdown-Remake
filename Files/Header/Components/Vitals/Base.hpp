@@ -3,15 +3,25 @@
 #include "../StatusEffect.hpp"
 #include "../CursedTool.hpp"
 #include <vector>
+#include <utility>
 
 namespace Base {
     enum class Trait : std::uint8_t { PhysicallyGifted };
 
     struct Brain final {
-        enum class Damage : std::uint8_t { None, Light, Medium, Heavy, Extreme, Lobotomite };
+        enum class Damage : std::uint8_t { None, Minor, Moderate, Severe, Extreme, Lobotomite };
         AI::Memory memory;
         AI::Settings settings;
         Damage damage{Damage::None};
+    private:
+        friend inline Damage& operator++(Damage& b){
+            if (b != Damage::Lobotomite) b = static_cast<Damage>(std::to_underlying(b) + 1);
+            return b;
+        }
+        friend inline Damage& operator--(Damage& b){
+            if (b != Damage::None) b = static_cast<Damage>(std::to_underlying(b) - 1);
+            return b;
+        }
     };
     struct Stun final {
         std::uint8_t timer{3};

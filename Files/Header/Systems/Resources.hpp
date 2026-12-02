@@ -7,7 +7,7 @@
 using CharacterContainer = std::vector<std::unique_ptr<Character>>;
 
 namespace Resources {
-    void Tick(CharacterContainer& cc);
-    void ApplyStat(Base::Stat& stat, double& modified_stat);
-    void ApplyModifiers(Character& c);
+    void tick(CharacterContainer& cc);
+    void applyStat(Base::Stat& stat, double& modified_stat);
+    void applyModifiers(Character& c);
 }

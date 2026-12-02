@@ -6,6 +6,6 @@ struct Character;
 using CharacterContainer = std::vector<std::unique_ptr<Character>>;
 
 namespace Battlefield {
-    void HandleDomainExpansions(CharacterContainer& cc);
-    void HandleTheDead(CharacterContainer& cc);
+    void handleDomainExpansions(CharacterContainer& cc);
+    void handleTheDead(CharacterContainer& cc);
 }
