@@ -21,7 +21,7 @@ inline size_t GetID() {
 
 namespace GetInfo {
     inline const std::string Name(const Identity& id) {
-        return id.color + id.name + (id.color.empty() ? "" : Colour::Clear);
+        return std::format("{}{}{}", id.color, id.name, (id.color.empty() ? "" : Colour::Clear));
     }
     inline const std::string Extra(const Identity& id) {
         return Name(id) + "\n|->" + id.desc;

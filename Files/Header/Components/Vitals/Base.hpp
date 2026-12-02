@@ -9,8 +9,8 @@ namespace Base {
 
     struct Brain final {
         enum class Damage : std::uint8_t { None, Light, Medium, Heavy, Extreme, Lobotomite };
-        AI::Settings settings;
         AI::Memory memory;
+        AI::Settings settings;
         Damage damage{Damage::None};
     };
     struct Stun final {
@@ -19,8 +19,8 @@ namespace Base {
     };
     struct State final {
         std::vector<StatusEffect> status_effects;
-        std::optional<Trait> trait;
-        Stun stun;
+        std::optional<Trait> trait{};
+        Stun stun{};
     };
     struct Modifier final {
         double additive{};
