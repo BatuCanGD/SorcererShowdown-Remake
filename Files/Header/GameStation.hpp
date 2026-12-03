@@ -26,9 +26,7 @@ namespace Game {
             if (p.character == &*c) {
 
             }else{
-                for (const auto& s : c->DoTurn()){
-                    Queue::Add(s);
-                }
+                Queue::Add(c->DoTurn());
             }
         }
 

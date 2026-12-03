@@ -36,6 +36,11 @@ namespace Queue {
     inline void Add(std::string_view s){
         queue.emplace_back(std::string(s));
     }
+    inline void Add(const std::vector<std::string>& vs) {
+        for (const auto& s : vs){
+            queue.push_back(s);
+        }
+    }
     inline void Flush() {
         for (const auto& c : queue){
             Log::Line("{}", c);
