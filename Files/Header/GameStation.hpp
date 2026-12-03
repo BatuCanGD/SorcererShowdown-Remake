@@ -3,6 +3,7 @@
 #include "Systems/Resources.hpp"
 #include "Systems/Battlefield.hpp"
 #include <cstdint>
+#include "Logger/Logger.hpp"
 class Character;
 
 enum class Skip : std::uint8_t {
@@ -25,7 +26,9 @@ namespace Game {
             if (p.character == &*c) {
 
             }else{
-
+                for (const auto& s : c->DoTurn()){
+                    Queue::Add(s);
+                }
             }
         }
 
@@ -35,7 +38,7 @@ namespace Game {
             return false;
         }
         Resources::tick(cc);
-
+        Queue::Flush();
         return true;
     }
     inline bool run() {

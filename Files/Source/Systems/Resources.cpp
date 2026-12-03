@@ -20,6 +20,7 @@ void Resources::applyModifiers(Character &c) {
     applyStat(v.strength, v.strength.current);
     if (auto* cr = c.CanUseSorcery()){
         applyStat(cr->cursed_energy, cr->cursed_energy.maximum);
+        applyStat(cr->cursed_energy.output, cr->cursed_energy.output.maximum);
     }
 }
 

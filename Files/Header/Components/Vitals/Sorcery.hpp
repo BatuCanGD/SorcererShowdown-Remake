@@ -13,10 +13,8 @@ namespace Sorcery {
         std::vector<Shikigami> shikigami;
         std::optional<Innate::Technique> technique;
     };
-    struct Output final {
+    struct Output final : Base::Stat {
         enum class Status : std::uint8_t { BurntOut, Stable, Boosted, Peak };
-        double current{1.0};
-        double max{1.0};
         Status status{Status::Stable};
     };
     struct ReverseCursedTechnique final {
