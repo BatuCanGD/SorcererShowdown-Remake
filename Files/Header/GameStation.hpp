@@ -2,8 +2,10 @@
 #include "Components/Characters.hpp"
 #include "Systems/Resources.hpp"
 #include "Systems/Battlefield.hpp"
-#include <cstdint>
 #include "Logger/Logger.hpp"
+
+#include <cstdint>
+
 class Character;
 
 enum class Skip : std::uint8_t {
@@ -26,12 +28,12 @@ namespace Game {
             if (p.character == &*c) {
 
             }else{
-                Queue::Add(c->DoTurn());
+                Queue::Add(c->SimulateTurn(cc));
             }
         }
 
         Battlefield::handleDomainExpansions(cc);
-        Battlefield::handleTheDead(cc);
+        Battlefield::EraseDead(cc);
         if (cc.size() <= 1){
             return false;
         }

@@ -2,8 +2,14 @@
 #include <cstdint>
 #include <vector>
 #include <optional>
+#include <memory>
+#include <string>
 
 struct Character;
+struct Shikigami;
+
+using CharacterContainer = std::vector<std::unique_ptr<Character>>;
+using TurnResult = std::vector<std::string>;
 
 namespace AI {
     enum class TargetingType : std::uint8_t {
@@ -35,7 +41,6 @@ namespace AI {
         Cautious,
         Mixed
     };
-
     struct Settings final {
         TargetedType targeted_type{TargetedType::Mixed};
         TargetingType targeting_type{TargetingType::Adaptive};
@@ -47,4 +52,6 @@ namespace AI {
         std::optional<size_t> last_fought; // these hold character IDs
         std::vector<size_t> attacked_by;   // refer to Identity.hpp
     };
+
+    std::pair<bool, TurnResult> Fight(Character& c, CharacterContainer& bf);
 }
