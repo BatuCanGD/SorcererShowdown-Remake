@@ -1,5 +1,5 @@
 #pragma once
-#include "../AI.hpp"
+#include "../Intelligence.hpp"
 #include "../StatusEffect.hpp"
 #include "../CursedTool.hpp"
 #include <vector>
@@ -10,8 +10,8 @@ namespace Base {
 
     struct Brain final {
         enum class Damage : std::uint8_t { None, Minor, Moderate, Severe, Extreme, Lobotomite };
-        AI::Memory memory;
-        AI::Settings settings;
+        Intelligence::Memory memory;
+        Intelligence::Settings settings;
         Damage damage{Damage::None};
     private:
         friend inline Damage& operator++(Damage& b){
