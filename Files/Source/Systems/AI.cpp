@@ -1,5 +1,6 @@
 #include "../../Header/Components/AI.hpp"
 #include "../../Header/Components/Characters.hpp"
+#include "../../Header/Utilities/Random.hpp"
 
 std::pair<bool, TurnResult> AI::Fight(Character &c, CharacterContainer &bf) {
     TurnResult results;
@@ -12,11 +13,14 @@ std::pair<bool, TurnResult> AI::Fight(Character &c, CharacterContainer &bf) {
 }
 
 ResourceChoices AI::Internal::CheckResources(const Character &c, const Base::Brain& brain) {
-    ResourceChoices rc;
+    ResourceChoices rc{};
 
     switch(brain.settings.resource_policy){
         case Intelligence::ResourcePolicy::Adaptive:
-        
+            if (brain.memory.last_fought) {
+                
+            }
+            rc.change_tools = c.equipment.main.has_value();
             break;
         case Intelligence::ResourcePolicy::Conservative:
 

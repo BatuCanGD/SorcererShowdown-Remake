@@ -23,27 +23,27 @@ namespace Game {
 
         return false;
     }
-    inline bool turn(CharacterContainer& cc, const UserChoice& p) {
-        for (const auto& c : cc) {
+    inline bool turn(Battlefield& bf, const UserChoice& p) {
+        for (const auto& c : bf.field) {
             if (p.character == &*c) {
 
             }else{
-                Queue::Add(c->SimulateTurn(cc));
+                Queue::Add(c->SimulateTurn(bf.field));
             }
         }
 
-        Battlefield::handleDomainExpansions(cc);
-        Battlefield::EraseDead(cc);
-        if (cc.size() <= 1){
+        bf.handleDomainExpansions();
+        bf.eraseDead();
+        if (bf.field.size() <= 1){
             return false;
         }
-        Resources::tick(cc);
+        Resources::tick(bf.field);
         Queue::Flush();
         return true;
     }
     inline bool run() {
-        CharacterContainer cc;
-        while(turn(cc, {}));
+        Battlefield bf;
+        while(turn(bf, {}));
         return end();
     }
 }

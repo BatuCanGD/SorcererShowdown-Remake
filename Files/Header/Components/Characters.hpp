@@ -3,6 +3,12 @@
 #include "Vitals/Sorcery.hpp"
 #include "Identity.hpp"
 
+#include <vector>
+#include <memory>
+#include <string>
+
+struct Character;
+
 using CharacterContainer = std::vector<std::unique_ptr<Character>>;
 using TurnResult = std::vector<std::string>;
 
