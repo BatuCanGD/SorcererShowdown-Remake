@@ -7,6 +7,7 @@ namespace Colour {
 
     namespace Basic {
         inline constexpr std::string_view f_Black          = "\x1b[30m";
+        inline constexpr std::string_view f_Gray           = "\x1b[90m";
         inline constexpr std::string_view f_Red            = "\x1b[31m";
         inline constexpr std::string_view f_Green          = "\x1b[32m";
         inline constexpr std::string_view f_Yellow         = "\x1b[33m";
@@ -19,7 +20,7 @@ namespace Colour {
         inline constexpr std::string_view f_BrightBlue     = "\x1b[94m";
         inline constexpr std::string_view f_BrightMagenta  = "\x1b[95m";
         inline constexpr std::string_view f_BrightCyan     = "\x1b[96m";
-        inline constexpr std::string_view b_Red            = "\x1b[41m";   
+        inline constexpr std::string_view b_Red            = "\x1b[41m";
     }
     namespace A256 {
         inline constexpr std::string_view f_LightPink      = "\x1b[38;5;183m";

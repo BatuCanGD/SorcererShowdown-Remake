@@ -1,4 +1,5 @@
 #include "../Header/Components/Characters.hpp"
+#include "../Header/Components/AI.hpp"
 #include <format>
 
 TurnResult Character::SimulateTurn(CharacterContainer& cc) {
