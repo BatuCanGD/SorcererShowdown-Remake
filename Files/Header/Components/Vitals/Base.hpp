@@ -37,7 +37,7 @@ namespace Base {
         double multiplicative{1.0};
     };
     struct Stat {
-        const double origin{1.0};
+        double origin{1.0};
         double maximum{1.0};
         double current{1.0};
         std::vector<Modifier> modifiers;
